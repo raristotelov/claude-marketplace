@@ -3,8 +3,8 @@
 # claude-sync.sh — ship your global Claude Code config to any machine.
 #
 #   bootstrap   First-time setup on a new machine: clone (if needed) + apply.
-#   sync        Pull latest from GitHub and apply into ~/.claude.
-#   save [msg]  Commit local ~/.claude changes back and push.
+#   sync        Apply repo into ~/.claude.
+#   save        Copy local ~/.claude changes back into the repo.
 #
 # The repo is the source of truth. `sync`/`bootstrap` copy repo -> ~/.claude and
 # rewrite the settings.json path placeholder to this machine's home. peon-ping
@@ -119,8 +119,6 @@ cmd_bootstrap() {
 
 cmd_sync() {
   ensure_repo
-  log "Pulling latest"
-  git -C "$REPO_DIR" pull --ff-only
   apply_files
   rewrite_paths
   ensure_peon
@@ -130,7 +128,6 @@ cmd_sync() {
 
 cmd_save() {
   ensure_repo
-  local msg="${1:-sync from $(hostname) $(date +%F_%T)}"
   # Pull your live ~/.claude edits back into the repo before committing.
   for item in "${APPLY_ITEMS[@]}"; do
     if [ -e "$CLAUDE_HOME/$item" ]; then
@@ -146,23 +143,15 @@ cmd_save() {
     sed -i.bak "s#${CLAUDE_HOME}#${PLACEHOLDER}#g" "$REPO_DIR/settings.json" \
       && rm -f "$REPO_DIR/settings.json.bak"
   fi
-  git -C "$REPO_DIR" add -A
-  if git -C "$REPO_DIR" diff --cached --quiet; then
-    log "No changes to save."
-  else
-    git -C "$REPO_DIR" commit -m "$msg"
-    git -C "$REPO_DIR" push
-    log "Saved and pushed."
-  fi
 }
 
 main() {
   case "${1:-}" in
     bootstrap) cmd_bootstrap ;;
     sync)      cmd_sync ;;
-    save)      shift; cmd_save "${1:-}" ;;
+    save)      cmd_save ;;
     *)
-      echo "Usage: claude-sync.sh {bootstrap|sync|save [message]}"
+      echo "Usage: claude-sync.sh {bootstrap|sync|save}"
       exit 1
       ;;
   esac

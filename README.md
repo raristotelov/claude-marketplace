@@ -18,8 +18,10 @@ Restart Claude Code after.
 ## Everyday use
 
 ```bash
-~/.claude-config/claude-sync.sh sync        # pull latest + apply
-~/.claude-config/claude-sync.sh save "msg"  # push local ~/.claude edits back
+git -C ~/.claude-config pull                 # pull manually first
+~/.claude-config/claude-sync.sh sync         # apply repo into ~/.claude
+~/.claude-config/claude-sync.sh save         # copy ~/.claude edits into the repo
+git -C ~/.claude-config add -A && git -C ~/.claude-config commit -m "msg" && git -C ~/.claude-config push
 ```
 
 Optional convenience — wrap Claude so it syncs automatically. Add to your
