@@ -1,5 +1,4 @@
 {
-  "outputStyle": "Terse",
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
@@ -147,6 +146,7 @@
       }
     ]
   },
+  "outputStyle": "Terse",
   "teammateMode": "tmux",
   "agentPushNotifEnabled": true,
   "mcpServers": {
@@ -154,5 +154,33 @@
       "type": "http",
       "url": "https://mcp.figma.com/mcp"
     }
+  },
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured — repo contains Supabase-related env file names but no provider confirmed via corroborated evidence",
+      "**Repository visibility**: not queryable here — treat as possibly public: scope what is OK to commit or push to raristotelov/Picstagram as for a public repo",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: main (default); protected-branch status not queryable here — do not assume unprotected",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: raristotelov/Picstagram (remote: https://github.com/raristotelov/Picstagram.git) and its remote only — repo may be known downstream as social-media-app / ShareSnap per CLAUDE.md, but that rename is unverified provenance (doc-sourced only)",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: client/.env, client/.env.example, server/.env, server/.env.example — any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries prod or production as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: raristotelov/Picstagram, the git repository this session started in (working directory /Users/radostinaristotelov/Documents/GitHub/Picstagram) and its configured remote origin only",
+      "**Org-specific CLIs**: None configured — gh CLI is used routinely for GitHub Projects v2 board operations on this repo per project docs (unverified provenance, doc-sourced only; not adopted as a trust entry)"
+    ]
   }
 }

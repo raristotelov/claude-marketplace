@@ -17,8 +17,8 @@ the non-conversational stages that come after.
 - Reuse existing components rather than drawing new ones.
 - Each time you create a frame, immediately record its name, Figma URL, and
   node-id. The Figma write tools return the node-id on creation — capture it
-  then, don't rediscover it later. Record either in the feature spec under
-  `docs/features/` or in `.workflow/manifest.json`.
+  then, don't rediscover it later. Record either in the page spec under
+  `docs/pages/` or in `.workflow/manifest.json`.
 
 ## File structure
 
@@ -33,7 +33,7 @@ the non-conversational stages that come after.
 
 ## Breakpoints
 
-- Design three widths: desktop, tablet portrait, mobile. Landscape tablet falls under the desktop rules — it needs no frames of its own.
+- Design three canvases: **Desktop 1440×1024**, **Tablet 768×1024** (portrait), **Mobile 390×844**. These are the widths to design and check against, not the CSS breakpoints (those are in the global CLAUDE.md). Landscape tablet falls under the desktop rules — it needs no frames of its own.
 - Think in widths, not devices. A tablet in landscape is the same as a resized desktop window.
 - Check the chrome actually fits before assuming a layout carries over; measure the header contents against the frame width.
 
@@ -79,10 +79,14 @@ Optional — agree per project whether it's in scope. When it is, this is the me
 5. **Leave over-photo chrome untokenised.** Story viewers, image overlays and
    similar always sit on a photograph, so their white text and icons are fixed,
    not mode-dependent.
-6. **Duplicate each section into `X — Light` and `X — Dark` rows**, and set the
-   dark clone's mode with `setExplicitVariableModeForCollection`. Don't recolour
+6. **Duplicate each section into a Light and a Dark copy**, and set the dark
+   clone's mode with `setExplicitVariableModeForCollection`. Don't recolour
    the clone — the mode does it. Two visible rows beat a hidden toggle for
    review, at the cost of structural edits being made twice.
+   - Name sections `<Flow> — <canvas width>px — Light` / `— Dark`, e.g. `Feed — 1440px — Dark`.
+   - On each breakpoint page, all Light sections form one row; all Dark sections form a second row below the whole Light row.
+   - Each Dark section sits directly under its Light twin (same x) and holds the same frames in the same positions.
+   - Frame names are identical in both copies — the section name carries Light/Dark, not the frame.
 7. **Audit for unbound colours afterwards.** Anything still carrying raw hex
    won't respond to the mode and will look wrong in exactly one of them.
 
